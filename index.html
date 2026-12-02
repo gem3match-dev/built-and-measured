@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ship Log — tools built and measured by Chengjiao Long</title>
+<meta name="description" content="Small tools for audio, invoicing and game assets. Every one ships with the measurements that made it, including the ones that make it look bad.">
+<style>
+:root{--bg:#f5f6f9;--card:#fff;--ink:#1b1d22;--dim:#5d6472;--line:#e2e5ec;--accent:#5b7cfa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:64px 24px 96px}
+h1{font-size:31px;line-height:1.25;margin:0 0 14px;letter-spacing:-.4px}
+.sub{color:var(--dim);font-size:17px;margin:0 0 40px;max-width:600px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.9px;color:var(--dim);
+   margin:52px 0 16px;font-weight:600}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;
+      padding:20px 22px;margin-bottom:12px}
+.item h3{margin:0 0 6px;font-size:17px;font-weight:600;letter-spacing:-.2px}
+.item h3 a{color:var(--ink);text-decoration:none}
+.item h3 a:hover{color:var(--accent)}
+.item p{margin:0;color:var(--dim);font-size:15px}
+.price{float:right;font-size:14px;color:var(--dim);font-weight:500;margin-left:16px}
+.lim{margin-top:10px;font-size:14px;color:#8a6d3b;background:#fdf8ec;
+     border-left:2px solid #e8c97a;padding:8px 12px;border-radius:0 6px 6px 0}
+a{color:var(--accent)}
+.foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
+      color:var(--dim);font-size:14px}
+.foot p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>I build small tools, then measure them.</h1>
+<p class="sub">Mostly audio and document handling. Every product page carries the numbers that produced it — including the ones that make the tool look worse than the alternative.</p>
+
+<h2>Audio</h2>
+
+<div class="item">
+  <span class="price">$9</span>
+  <h3><a href="https://longjiao5.gumroad.com/l/hyotu">speech-denoise</a></h3>
+  <p>One command to strip hum, hiss and fan noise. Speech stays intelligible instead of going muddy. Runs offline, nothing uploaded.</p>
+  <div class="lim">22,050 Hz mono. Not a 48 kHz mastering tool. Over-aggressive settings do damage speech — the page shows a STOI table for 24 noise combinations, including where it fails.</div>
+</div>
+
+<div class="item">
+  <span class="price">$9</span>
+  <h3><a href="https://longjiao5.gumroad.com/l/npc-voice-pack-560">NPC Voice Pack — 560 Mandarin lines</a></h3>
+  <p>Five characters, each voiced through all six situations: battle, shop, quest, emotion, ambient, death. 17.6 minutes.</p>
+  <div class="lim">Synthesised with IndexTTS2, not recorded by actors. Combat lines are delivered evenly, not shouted. 405 of 560 lines transcribed back exact.</div>
+</div>
+
+<div class="item">
+  <span class="price">$0</span>
+  <h3><a href="https://longjiao5.gumroad.com/l/signal-lut-sampler">Log to Rec.709 LUTs — sampler</a></h3>
+  <p>Free conversion LUTs for Sony S-Log3, Apple Log, Canon C-Log3, Panasonic V-Log, DJI D-Log, Fuji F-Log.</p>
+</div>
+
+<h2>Colour</h2>
+
+<div class="item">
+  <span class="price">$24</span>
+  <h3><a href="https://longjiao5.gumroad.com/l/signal-luts">SIGNAL — Cinematic LUTs for 9 cameras</a></h3>
+  <p>Nine camera profiles, measured at 18% grey rather than eyeballed. One of them was broken in an early build; the page says which and why.</p>
+</div>
+
+<h2>Documents</h2>
+
+<div class="item">
+  <span class="price">$12</span>
+  <h3><a href="https://longjiao5.gumroad.com/l/lmhvwt">VAT Invoice Generator for marketplace orders</a></h3>
+  <p>Paste an AliExpress or Temu order, get a VAT invoice PDF. One HTML file, runs offline, no account.</p>
+  <div class="lim">It formats your order data. It does not turn a marketplace receipt into a supplier-issued invoice, and it does not verify the VAT numbers you type.</div>
+</div>
+
+<div class="item">
+  <span class="price">$19</span>
+  <h3><a href="https://longjiao5.gumroad.com/l/a4-pdf-invoice">A4 PDF Invoice Generator — full source</a></h3>
+  <p>The complete source for the invoice layout above, if you want to change the template rather than just fill it.</p>
+</div>
+
+<div class="item">
+  <span class="price">$0</span>
+  <h3><a href="https://longjiao5.gumroad.com/l/ujhuir">PDF Template Generator — HTML to A4</a></h3>
+  <p>Turns an HTML template into a paginated A4 PDF. Free to try.</p>
+</div>
+
+<h2>Language</h2>
+
+<div class="item">
+  <span class="price">$9</span>
+  <h3><a href="https://longjiao5.gumroad.com/l/english-listening-practice">English Listening Practice — 30 conversations</a></h3>
+  <p>Thirty real-life conversations with transcripts, for people who can read English better than they can follow it spoken.</p>
+</div>
+
+<h2>Why the pages look like this</h2>
+
+<p class="sub" style="margin-bottom:20px">Every product here lists what it cannot do. That is not modesty, it is the only way I know to sell something to strangers over the internet: if the limitation is on the page, you can decide before paying instead of after.</p>
+<p class="sub" style="margin-bottom:20px">Two of these were rebuilt after shipping something broken. The denoiser's 2.0 release shipped compiled and buyers could not install it; 3.0 went back to readable Python. The LUT pack had one profile measured wrong. Both are written up on the product pages.</p>
+
+<div class="foot">
+  <p>Written and maintained by Chengjiao Long, in Guangyuan, Sichuan.</p>
+  <p>Longer write-ups on measurement and where tools fail: <a href="https://dev.to/gem3match">dev.to/gem3match</a></p>
+  <p>Source for most of it: <a href="https://github.com/gem3match-dev">github.com/gem3match-dev</a></p>
+</div>
+
+</div>
+</body>
+</html>
