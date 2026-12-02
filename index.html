@@ -33,6 +33,17 @@ a{color:var(--accent)}
 .foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
       color:var(--dim);font-size:14px}
 .foot p{margin:0 0 8px}
+
+table{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:14.5px;background:#fff;
+      border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{text-align:left;padding:10px 14px;background:#f9fafc;font-weight:600;
+   font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);
+   border-bottom:1px solid var(--line)}
+td{padding:9px 14px;border-bottom:1px solid #f0f2f6;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+td.pos{color:#2f7d4f;font-weight:600;font-variant-numeric:tabular-nums}
+td.warn{color:#a8621b;font-weight:600;font-variant-numeric:tabular-nums}
+code{background:#f0f2f6;padding:1px 6px;border-radius:4px;font-size:13px}
 </style>
 <script type="application/ld+json">
 {
@@ -237,6 +248,41 @@ a{color:var(--accent)}
   <h3><a href="https://longjiao5.gumroad.com/l/english-listening-practice">English Listening Practice — 30 conversations</a></h3>
   <p>Thirty real-life conversations with transcripts, for people who can read English better than they can follow it spoken.</p>
 </div>
+
+
+<h2>What the denoiser actually does, by noise type</h2>
+
+<p class="sub" style="margin-bottom:16px">Measured on real speech with STOI, an intelligibility score where higher means the words are easier to follow. A positive &Delta;STOI means the cleanup helped. The right column is how far the noise floor dropped.</p>
+
+<table>
+<thead><tr><th>Noise condition</th><th>&Delta;STOI</th><th>Noise floor</th></tr></thead>
+<tbody>
+<tr><td>Mains hum, 5 dB SNR</td><td class="pos">+0.0228</td><td>&minus;22.9 dB</td></tr>
+<tr><td>White noise, 5 dB SNR</td><td class="pos">+0.0227</td><td>&minus;9.1 dB</td></tr>
+<tr><td>Fan / air conditioning, 5 dB SNR</td><td class="pos">+0.0086</td><td>&minus;8.8 dB</td></tr>
+<tr><td>Hiss, 5 dB SNR</td><td class="pos">+0.0084</td><td>&minus;8.9 dB</td></tr>
+<tr><td>Codec artefacts, 15 dB SNR</td><td class="pos">+0.0034</td><td>&minus;7.7 dB</td></tr>
+<tr><td>Reverb, 0.6 s</td><td class="warn">+0.0002</td><td>&minus;5.5 dB</td></tr>
+</tbody>
+</table>
+
+<p class="sub" style="margin-top:16px">Reverb is not noise. The last row is a tool doing almost nothing, which is the honest result &mdash; a spectral method cannot undo a room. If your recording is reverberant, this is the wrong tool and the table says so before you buy.</p>
+
+<h2>Every file ships with a verdict, not just output</h2>
+
+<p class="sub" style="margin-bottom:16px">The report function compares the noise floor against the speech band and tells you what happened, including when nothing needed doing:</p>
+
+<table>
+<thead><tr><th>Verdict</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>ALREADY_CLEAN</code></td><td>Noise floor already 35+ dB below the speech band. Nothing to remove.</td></tr>
+<tr><td><code>GOOD</code></td><td>Noise floor dropped &ge;3 dB, speech band moved &lt;1.5 dB.</td></tr>
+<tr><td><code>MILD</code></td><td>Noise floor dropped 1&ndash;3 dB. Listen first.</td></tr>
+<tr><td><code>CAUTION</code></td><td>The speech band itself moved down &gt;1.5 dB &mdash; listen before using.</td></tr>
+</tbody>
+</table>
+
+<p class="sub" style="margin-top:16px">The <code>CAUTION</code> state exists because I shipped a version that dropped the noise floor 20 dB and made speech worse. The tool now measures that mistake and reports it rather than hiding it.</p>
 
 <h2>Why the pages look like this</h2>
 
