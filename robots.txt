@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gem3match-dev.github.io/shiplog/sitemap.xml
+Sitemap: https://gem3match-dev.github.io/built-and-measured/sitemap.xml
+Sitemap: https://gem3match-dev.github.io/sitemap.xml
