@@ -38,15 +38,15 @@
   <p class="sub">A browser extension for people who buy from marketplaces as a business.</p>
 
   <div class="card" id="buy">
-    <p class="price">$12 <small>one-time, no subscription</small></p>
+    <p class="price">$15 <small>one-time, no subscription</small></p>
     <ul>
       <li>Reads the order text off an AliExpress, Temu or Amazon order page</li>
       <li>Lays it out as an A4 VAT invoice you can print or save as PDF</li>
       <li>Three order layouts, four decimal styles, sizes ignored</li>
       <li>Runs in your browser. No account, no server, no upload</li>
     </ul>
-    <button id="pay">Buy — $12</button>
-    <p class="muted" style="margin-top:14px">Payment is handled by Paddle. Your card details
+    <button id="pay">Buy — $15</button>
+    <p class="muted" style="margin-top:14px">Payment is handled by Gumroad. Your card details
     never touch this site. 30-day refund, no questions.</p>
   </div>
 
@@ -61,54 +61,21 @@
   </div>
 
   <footer>
-    Yushu Studio, Guangyuan, Sichuan, China. Payments processed by Paddle.com Market Ltd as
-    Merchant of Record. &middot; <a href="/built-and-measured/legal/refund.html">Refund policy</a>
+    Yushu Studio, Guangyuan, Sichuan, China. Payments processed by Gumroad as Merchant of Record<a href="/built-and-measured/legal/refund.html">Refund policy</a>
     &middot; <a href="/built-and-measured/legal/tos.html">Terms</a>
     &middot; <a href="/built-and-measured/legal/privacy.html">Privacy</a>
   </footer>
 </main>
 
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+
 <script>
-/* Paddle checkout, then reveal the download.
-
-   Two honest notes about this page:
-   1. The file URL below is not secret-protected. Anyone who reads this source can
-      fetch the zip without paying. For a $12 tool that is a trade we accept for now;
-      the URL is long and gets rotated whenever we ship a new build.
-   2. The unlock happens in the browser, so it only persists for the buyer who
-      finishes checkout here. If they clear storage they can pay again or write to us. */
-
-var CLIENT_TOKEN = 'live_171e0ca77cb59254865023dbac8';   // filled once Paddle gives us one
-var FILE_URL = 'assets/order-to-vat-invoice-ext.zip';
-
-Paddle.Environment.set('production');
-Paddle.Initialize({
-  token: CLIENT_TOKEN,
-  eventCallback: function (data) {
-    if (data && data.name === 'checkout.completed') {
-      try { localStorage.setItem('otvi_paid', '1'); } catch (e) {}
-      unlock();
-    }
-  }
-});
-
-function unlock() {
-  document.getElementById('buy').style.display = 'none';
-  var d = document.getElementById('done');
-  d.classList.add('show');
-  document.getElementById('dl').href = FILE_URL;
-}
+/* Payment is handled by Gumroad, so this page does not need to know anything about
+   cards. The Buy button opens the Gumroad listing; nothing is unlocked locally. */
+var GUMROAD_URL = 'https://longjiao5.gumroad.com/l/aliexpress-vat-invoice';
 
 document.getElementById('pay').addEventListener('click', function () {
-  Paddle.Checkout.open({
-    items: [{ priceId: 'pri_01m8y3k7f739qw6nb9ae2e0t72', quantity: 1 }],
-    settings: { successUrl: window.location.href }
-  });
+  window.open(GUMROAD_URL, '_blank', 'noopener');
 });
-
-/* Returning buyer with the same browser. */
-try { if (localStorage.getItem('otvi_paid') === '1') unlock(); } catch (e) {}
 </script>
 </body>
 </html>
